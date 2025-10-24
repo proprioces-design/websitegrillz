@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICEGRILLZ - Refined Luxury Grillz ✨</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://aistudio.google.com/static/studio-sdk.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
+        :root {
+            --cream: #f5f5dc;
+            --white: #ffffff;
+            --off-white: #fafaf8;
+            --black: #0a0a0a;
+            --dark-gray: #1a1a1a;
+            --medium-gray: #2a2a2a;
+            --light-gray: #b8b8b8;
+            --gold-shine: rgba(245, 245, 220, 0.65);
+            --success: #78e08f;
+            --error: #e55039;
+        }
+        
+        html,
+        body,
+        a,
+        button {
+             cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><path fill="%23CCCCCC" d="M12.5,2C12.5,2 8,2.5 8,7V11.5C8,13.43 9.57,15 11.5,15H12.5C14.43,15 16,13.43 16,11.5V7C16,2.5 12.5,2 12.5,2M12.5,4A1.5,1.5 0 0,1 14,5.5A1.5,1.5 0 0,1 12.5,7A1.5,1.5 0 0,1 11,5.5A1.5,1.5 0 0,1 12.5,4M12.5,8H13.5V10H15V11H13.5V13H12.5V11H11V10H12.5V8Z" /><path fill="%23CCCCCC" d="M5,4H9V5H5V4M5,6H9V7H5V6M5,8H7V9H5V8M15,4H19V5H15V4M15,6H19V7H15V6M17,8H19V9H17V8M4,13C4,15.21 5.79,17 8,17V22H16V17C18.21,17 20,15.21 20,13V12H4V13Z" /></svg>') 16 16, auto;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: color 0.4s ease, background-color 0.4s ease, border-color 0.4s ease, transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        body {
+            font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--black);
+            color: var(--cream);
+            overflow-x: hidden;
+            line-height: 1.75;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--cream);
+        }
+
+        /* Generic Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.4s ease-in-out;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+        }
+        
+        .modal-container {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.95);
+            background: var(--dark-gray);
+            border: 2px solid rgba(245, 245, 220, 0.2);
+            border-radius: 10px;
+            box-shadow: 0 30px 100px rgba(0, 0, 0, 0.9), 0 0 60px rgba(245, 245, 220, 0.1);
+            z-index: 1001;
+            opacity: 0;
+            transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out;
+        }
+        .modal-container.active {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .modal-close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: var(--cream);
+            font-size: 24px;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+        .modal-close-btn:hover {
+            opacity: 1;
+            transform: rotate(90deg);
+        }
+        
+         /* === LOADER / SPINNER === */
+        .spinner {
+            animation: rotate 2s linear infinite;
+            width: 50px;
+            height: 50px;
+        }
+        .spinner .path {
+            stroke: var(--cream);
+            stroke-linecap: round;
+            animation: dash 1.5s ease-in-out infinite;
+        }
+        @keyframes rotate { 100% { transform: rotate(360deg); } }
+        @keyframes dash {
+            0% { stroke-dasharray: 1, 150; stroke-dashoffset: 0; }
+            50% { stroke-dasharray: 90, 150; stroke-dashoffset: -35; }
+            100% { stroke-dasharray: 90, 150; stroke-dashoffset: -124; }
+        }
+        
+        /* === NOTIFICATION / ALERT === */
+        .notification {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            padding: 15px 25px;
+            background: linear-gradient(135deg, var(--dark-gray), var(--black));
+            color: var(--cream);
+            border: 1px solid var(--cream);
+            border-radius: 8px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 14px;
+            opacity: 0;
+            transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.5s ease;
+            overflow: hidden;
+        }
+        
+        .notification.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .notification.success { border-color: var(--success); }
+        .notification.error { border-color: var(--error); }
+        .notification .icon { font-size: 20px; }
+        .notification.success .icon { color: var(--success); }
+        .notification.error .icon { color: var(--error); }
+        
+        .notification-progress {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 3px;
+            width: 100%;
+            background-color: var(--cream);
+            transform-origin: left;
+        }
+        .notification.success .notification-progress { background-color: var(--success); }
+        .notification.error .notification-progress { background-color: var(--error); }
+        .notification.show .notification-progress {
+            animation: progress-bar 3s linear forwards;
+        }
+
+        @keyframes progress-bar {
+            from { transform: scaleX(1); }
+            to { transform: scaleX(0); }
+        }
+
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#f5f5dc',
+                        'off-white': '#fafaf8',
+                        black: '#0a0a0a',
+                        'dark-gray': '#1a1a1a',
+                        'medium-gray': '#2a2a2a',
+                        'light-gray': '#b8b8b8',
+                        success: '#78e08f',
+                        error: '#e55039',
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@18.2.0",
+    "react-dom/client": "https://esm.sh/react-dom@18.2.0/client",
+    "@google/genai": "https://esm.sh/@google/genai@0.2.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+
+<body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+</body>
+
+</html>

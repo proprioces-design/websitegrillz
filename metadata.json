@@ -1,0 +1,8 @@
+{
+  "name": "ICEGRILLZ AI Studio",
+  "description": "An interactive luxury e-commerce platform for custom grillz, enhanced with a suite of AI-powered features for design, video creation, and intelligent assistance.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
